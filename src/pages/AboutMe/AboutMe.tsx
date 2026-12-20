@@ -16,12 +16,12 @@ class AboutMe extends Component {
             <div className="flex flex-col md:flex-row justify-start items-center mb-5">
               <div className="rounded-2xl overflow-hidden w-1/2 md:w-1/4 shadow-2xl mb-5">
                 <img
-                  src={`${process.env.PUBLIC_URL}/assets/images/images/profile-thumbnail.jpg`}
-                  alt=""
+                  src={`${process.env.PUBLIC_URL}/assets/images/images/profile-thumbnail.webp`}
+                  alt="Marlon Berdefy"
                 />
               </div>
               <div className="md:ml-5">
-                <h3>Fullstack developer specialized in Front-End</h3>
+                <h1>Fullstack developer specialized in Front-End</h1>
                 <p>
                   Hi, I'm Marlon. Vintage 98. Born in Switzerland, grown up in
                   Hungary, German education.
@@ -84,7 +84,7 @@ class AboutMe extends Component {
                 <b>{group.years}</b>
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill, idx) => (
-                    <StickerBox>
+                    <StickerBox key={skill}>
                       {skill}
                     </StickerBox>
                   ))}

@@ -28,9 +28,10 @@ export default class GameProjects extends React.Component<GameProjectsProps> {
     return (
       <div>
         <div className='game-projects xl:w-2/3 mx-auto'>
-          <h4 className='projects-title text-center font-bold animate__animated animate__fadeInDown'>
-            Projects
-          </h4>
+          <h1 className='projects-title text-center font-bold animate__animated animate__fadeInDown'>
+            Game Projects
+          </h1>
+<Link to="/my-portfolio/game/projects/stewart" className="stewart-feature"><h2>STEWART</h2><p>A goofy first-person cabin-service simulator. My solo UOW Malaysia Final Year Project.</p><span>Explore the project</span></Link>
             {gameProjects.projectList && gameProjects.projectList.length > 0 ? (
               <div className='projects-grid'>
                 {gameProjects.projectList.map((project, idx) => {
@@ -38,7 +39,7 @@ export default class GameProjects extends React.Component<GameProjectsProps> {
                   return (
                     <div key={project.title} className="project-card animate__animated animate__fadeInUp" style={{ animationDelay: `${Math.min(idx * 0.08, 0.6)}s` }}>
                       <div className="media">
-                        <img src={project.img.url} alt={project.img.alt} />
+                        <img src={project.img.url} alt={project.img.alt} loading="lazy" decoding="async" />
                         <div className="media-gradient" />
                       </div>
                       <div className="content">
@@ -66,7 +67,7 @@ export default class GameProjects extends React.Component<GameProjectsProps> {
                       </div>
                       <div className="overlay">
                         <h4>{project.title}</h4>
-                        <Link to={`/my-portfolio/game/projects/${slug}`} className='btn btn-black w-full'>Open</Link>
+                        <Link to={`/my-portfolio/game/projects/${slug}`} className='btn btn-black w-full' aria-label={`Open ${project.title}`}>Open project</Link>
                       </div>
                     </div>
                   )
@@ -84,6 +85,7 @@ export default class GameProjects extends React.Component<GameProjectsProps> {
   }
 
   handleMouseMove = (e: MouseEvent) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     const el = document.querySelector('.game-projects') as HTMLElement | null;
     if (!el) return;
     const dx = (e.clientX - window.innerWidth / 2) / window.innerWidth;

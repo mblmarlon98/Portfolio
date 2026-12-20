@@ -28,7 +28,7 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
       }
     }
     window.addEventListener('mousemove', this.handleMouseMove);
-    window.addEventListener('keydown', this.handleKeyPress);
+
   }
 
   componentDidUpdate() {
@@ -42,7 +42,7 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
 
   componentWillUnmount() {
     window.removeEventListener('mousemove', this.handleMouseMove);
-    window.removeEventListener('keydown', this.handleKeyPress);
+
   }
 
   navigateToSlide = (index: number) => {
@@ -54,6 +54,7 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
   };
 
   handleMouseMove = (e: MouseEvent) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     const el = document.querySelector('.game-portfolio') as HTMLElement | null;
     if (!el) return;
     const dx = (e.clientX - window.innerWidth / 2) / window.innerWidth;
@@ -62,8 +63,9 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
     el.style.setProperty('--py', `${dy * 18}px`);
   };
 
-  handleKeyPress = (e: KeyboardEvent) => {
-    // Arrow keys - Navigate slides
+  handleKeyPress = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    // Arrow keys only within the carousel
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
       this.setState(prevState => ({
@@ -77,14 +79,6 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
         currentSlide: (prevState.currentSlide + 1) % gameProjects.projectList.length
       }));
     }
-    // Space or Enter - Navigate to current project
-    else if (e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault();
-      const projectPath = `/my-portfolio/game/projects/${encodeURIComponent(
-        gameProjects.projectList[this.state.currentSlide].title.toLowerCase().replace(/\s+/g, "-")
-      )}`;
-      window.location.href = projectPath;
-    }
   };
 
   render() {
@@ -97,6 +91,7 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
           <h1 className="page-title">Game Dev Portfolio</h1>
         </div>
 
+<Link to="/my-portfolio/game/projects/stewart" className="stewart-feature"><h2>STEWART</h2><p>A goofy first-person cabin-service simulator. My solo UOW Malaysia Final Year Project.</p><span>Explore the project</span></Link>
         {/* Scan-line overlay */}
         <div className="scanlines"></div>
 
@@ -108,6 +103,9 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
             {/* Featured Slider */}
             <div
               className="inventory-slot slider"
+              role="region" aria-label="Featured game projects" aria-roledescription="carousel"
+              onKeyDown={this.handleKeyPress}
+              tabIndex={0}
               onMouseEnter={() => this.handleHover(true)}
               onMouseLeave={() => this.handleHover(false)}
             >
@@ -131,14 +129,15 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
                 transform: `translateX(-${currentSlide * 100}%)`,
               }}
             >
-              {gameProjects.projectList.map((project: ProjectDetail) => (
-                <div key={project.title} className="slide">
+              {gameProjects.projectList.map((project: ProjectDetail, index: number) => (
+                <div key={project.title} className="slide" aria-hidden={index !== currentSlide}>
                   <Link
+                    tabIndex={index === currentSlide ? 0 : -1}
                     to={`/my-portfolio/game/projects/${encodeURIComponent(
                       project.title.toLowerCase().replace(/\s+/g, "-")
                     )}`}
                   >
-                    <img src={project.img.url} alt={project.img.alt} />
+                    <img src={project.img.url} alt={project.img.alt} loading={index === 0 ? "eager" : "lazy"} />
                   </Link>
                 </div>
               ))}
@@ -155,18 +154,18 @@ class GamePortfolio extends React.Component<{}, GamePortfolioState> {
             {/* Slider Indicator */}
             <div className="slider-indicator">
               {gameProjects.projectList.map((_: any, index: number) => (
-                <div
+                <button type="button" aria-label={`Show ${gameProjects.projectList[index].title}`} aria-pressed={index === currentSlide}
                   key={index}
                   className={`dot ${index === currentSlide ? "active" : ""}`}
                   onClick={() => this.navigateToSlide(index)}
-                ></div>
+                />
               ))}
             </div>
 
             {/* Navigation arrows */}
             <div className="slider-controls">
-              <span className="control-prompt left" onClick={() => this.setState(prev => ({ currentSlide: prev.currentSlide > 0 ? prev.currentSlide - 1 : gameProjects.projectList.length - 1 }))}>&#8592;</span>
-              <span className="control-prompt right" onClick={() => this.setState(prev => ({ currentSlide: (prev.currentSlide + 1) % gameProjects.projectList.length }))}>&#8594;</span>
+              <button type="button" aria-label="Previous project" className="control-prompt left" onClick={() => this.setState(prev => ({ currentSlide: prev.currentSlide > 0 ? prev.currentSlide - 1 : gameProjects.projectList.length - 1 }))}>&#8592;</button>
+              <button type="button" aria-label="Next project" className="control-prompt right" onClick={() => this.setState(prev => ({ currentSlide: (prev.currentSlide + 1) % gameProjects.projectList.length }))}>&#8594;</button>
             </div>
             </div>
 

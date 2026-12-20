@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { Img } from '../../types/Image';
-import StickerBox from '../Box/StickerBox/StickerBox';
 import { Link } from 'react-router-dom';
 import "./ProjectCard.scss";
 
@@ -29,7 +28,7 @@ export default class ProjectCard extends React.Component<ProjectCardProps> {
   public render() {
     const idx = this.props.index || 1;
     return (
-        <Link to={this.resolveUrl(this.props.url ? this.props.url : this.props.type || "")} key={`project-card-${idx + 1}`} className="project-card animate__animated project-card--hidden">
+        <Link to={this.resolveUrl(this.props.url ? this.props.url : this.props.type || "")} key={`project-card-${idx + 1}`} className="project-card animate__animated animate__fadeInUp">
             {this.props.type && (
                 <div className='type'>
                     <small>
@@ -44,7 +43,7 @@ export default class ProjectCard extends React.Component<ProjectCardProps> {
             )}
             <div>
                 <div className="img-wrapper shadow-lg">
-                    <img src={this.props.img.url} alt={this.props.img.alt}/>
+                    <img src={this.props.img.url} alt={this.props.img.alt} loading="lazy" decoding="async"/>
                 </div>
                 <div className='content-text'>
                     <div>

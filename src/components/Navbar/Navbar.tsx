@@ -9,11 +9,11 @@ export interface NavbarProps {}
 export default class Navbar extends React.Component < NavbarProps > {
     public render() {
         return (
-            <nav id="navbar">
+            <nav id="navbar" aria-label="Main navigation">
                 <PortfolioSwitcher />
                 <div className="max-w-screen-xl flex items-center justify-between mx-auto">
                     <div className="flex justify-between w-full items-center md:w-auto">
-                        <Link to="/" className="flex items-center logo">
+                        <Link to="/" aria-label="Marlon Berdefy — home" className="flex items-center logo">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="219.439mm"

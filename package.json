@@ -19,21 +19,25 @@
     "tsparticles": "^2.12.0",
     "tsparticles-engine": "^2.12.0",
     "typescript": "^4.4.2",
-    "web-vitals": "^2.1.0"
+    "web-vitals": "^2.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "resolutions": {
     "react": "^18",
     "react-dom": "^18",
     "eslint": "^8"
   },
-  "homepage": "https://www.mblmarlon.com",
+  "homepage": "https://mblmarlon.com",
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "react-scripts build && node scripts/prerender.cjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "yarn build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build",
+    "typecheck": "tsc --noEmit",
+    "verify:static": "node scripts/verify-static.cjs"
   },
   "eslintConfig": {
     "extends": [
@@ -65,6 +69,7 @@
     "globals": "^15.13.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.16",
-    "typescript-eslint": "^8.17.0"
+    "typescript-eslint": "^8.17.0",
+    "jsdom": "16.7.0"
   }
 }

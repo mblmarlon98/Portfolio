@@ -19,7 +19,7 @@ class Tooltip extends Component<TooltipProps, TooltipState> {
     const { tooltipText, position, children } = this.props;
 
     return (
-      <span className={`tooltip tooltip-${position}`} data-tooltip={tooltipText}>
+      <span className={`tooltip tooltip-${position}`} data-tooltip={tooltipText} tabIndex={0} aria-label={tooltipText}>
         {children}
       </span>
     );

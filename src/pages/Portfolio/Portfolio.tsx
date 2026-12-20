@@ -13,7 +13,7 @@ class Portfolio extends React.Component<any> {
   gameLinkRef = React.createRef<HTMLAnchorElement>();
 
   componentDidMount() {
-    this.startHintCycle();
+
   }
 
   componentWillUnmount() {
@@ -39,12 +39,12 @@ class Portfolio extends React.Component<any> {
   resetHintCycle = () => {
     this.setState({ showHint: false });
     if (this.inactivityTimer) clearInterval(this.inactivityTimer);
-    this.startHintCycle();
+
   };
 
   // Handle keydown events for arrow keys and Enter
   handleKeyDown = (event: React.KeyboardEvent) => {
-    if (window.innerWidth < 768) return; // Disable keyboard controls on mobile
+    if (event.target !== event.currentTarget) return;
 
     if (event.key === "ArrowLeft") this.setState({ activeSide: "web", showHint: false });
     if (event.key === "ArrowRight") this.setState({ activeSide: "game", showHint: false });
@@ -81,23 +81,24 @@ class Portfolio extends React.Component<any> {
         onKeyDown={this.handleKeyDown}
         onMouseLeave={this.handleMouseLeave} // Reset controller position on mouse leave
       >
+        <h1 className="sr-only">Portfolio</h1>
         {/* Left Side: Web Development */}
-        <Link to="/my-portfolio/web" ref={this.webLinkRef} className={`side web ${activeSide === "web" ? "active" : ""}`} onMouseEnter={() => this.handleMouseEnterSide("web")}>
-          <h1 className="title">Web Development</h1>
+        <Link to="/my-portfolio/web" ref={this.webLinkRef} onFocus={() => this.handleMouseEnterSide("web")} className={`side web ${activeSide === "web" ? "active" : ""}`} onMouseEnter={() => this.handleMouseEnterSide("web")}>
+          <h2 className="title">Web Development</h2>
         </Link>
 
         {/* Controller */}
         <div className={`controller ${activeSide} ${showHint ? "hint" : ""}`}>
           <img
             src={`${process.env.PUBLIC_URL}/assets/images/icons/Controller.svg`}
-            alt="Controller"
+            alt=""
             className="controller-image"
           />
         </div>
 
         {/* Right Side: Game Development */}
-        <Link to="/my-portfolio/game" ref={this.gameLinkRef} className={`side game ${activeSide === "game" ? "active" : ""}`} onMouseEnter={() => this.handleMouseEnterSide("game")}>
-          <h1 className="title">Game Development</h1>
+        <Link to="/my-portfolio/game" ref={this.gameLinkRef} onFocus={() => this.handleMouseEnterSide("game")} className={`side game ${activeSide === "game" ? "active" : ""}`} onMouseEnter={() => this.handleMouseEnterSide("game")}>
+          <h2 className="title">Game Development</h2>
         </Link>
 
         {/* Friendly Indicator */}

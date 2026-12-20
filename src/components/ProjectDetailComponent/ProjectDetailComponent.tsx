@@ -43,19 +43,8 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
     }
 
   animateProgressBar = () => {
-    const { progress } = this.props.projectDetail;
-    let currentProgress = 0;
-
-    const interval = setInterval(() => {
-      if (currentProgress >= progress) {
-        clearInterval(interval);
-      } else {
-        currentProgress += (progress - currentProgress) / 10;
-        this.setState({ progress: Math.ceil(currentProgress) });
-      }
-    }, 50);
+    this.setState({ progress: this.props.projectDetail.progress || 0 });
   };
-
 
   renderFeatures = () => {
     const { features } = this.props.projectDetail;
@@ -69,7 +58,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
                     const safeDescriptionHTML = DOMPurify.sanitize(featureDetail.description as string);
 
                     return (
-                        <div className="feature-details grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 p-4">
+                        <div key={i} className="feature-details grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 p-4">
                             <div>
                                 <h4>{featureDetail.name}</h4>
                                 {featureDetail.screenshots && featureDetail.screenshots.length > 0 && featureDetail.screenshots.map((screenshot, idx) => {
@@ -91,7 +80,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
                                 {featureDetail.codeScreenshots && featureDetail.codeScreenshots.length > 0 && featureDetail.codeScreenshots.map((code, idx) => {
                                     const safeHTML = DOMPurify.sanitize(code.description as string);
                                     return (
-                                        <div key={`feature-${i}-codeScreenshot-${idx}`} className={`${idx > 0 ? ("mt-6" + " ") : ""} code-item flex flex-col`}>
+                                        <div key={`feature-${i}-codeScreenshot-${idx}`} className={`${idx > 0 ? "mt-6 " : ""} code-item flex flex-col`}>
                                             <img src={code.url} alt={code.alt} />
                                             <p
                                                 className="description"
@@ -114,6 +103,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
   };
 
   handleMouseMove = (e: MouseEvent) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     const el = document.querySelector('.project-detail') as HTMLElement | null;
     if (!el) return;
     const dx = (e.clientX - window.innerWidth / 2) / window.innerWidth;
@@ -134,7 +124,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
                     const safeDescriptionHTML = DOMPurify.sanitize(featureDetail.description as string);
 
                     return (
-                        <div className="feature-details grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 p-4">
+                        <div key={i} className="feature-details grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 p-4">
                             <div>
                                 <h4>{featureDetail.name}</h4>
                                 {featureDetail.screenshots && featureDetail.screenshots.length > 0 && featureDetail.screenshots.map((screenshot, idx) => {
@@ -156,7 +146,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
                                 {featureDetail.codeScreenshots && featureDetail.codeScreenshots.length > 0 && featureDetail.codeScreenshots.map((code, idx) => {
                                     const safeHTML = DOMPurify.sanitize(code.description as string);
                                     return (
-                                        <div key={`feature-${i}-codeScreenshot-${idx}`} className={`${idx > 0 ? ("mt-6" + " ") : ""} code-item flex flex-col`}>
+                                        <div key={`feature-${i}-codeScreenshot-${idx}`} className={`${idx > 0 ? "mt-6 " : ""} code-item flex flex-col`}>
                                             <img src={code.url} alt={code.alt} />
                                             <p
                                                 className="description"
@@ -245,7 +235,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
                                         <div className="flex flex-row">
                                             { projectDetail.roles.map((role, idx) => {
                                                 return (
-                                                    <div className="ml-3">
+                                                    <div key={idx} className="ml-3">
                                                         <StickerBox key={`role-${idx + 1}`}>
                                                             {role}
                                                         </StickerBox>
@@ -265,7 +255,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
                                         <div className="flex flex-row w-full justify-end overflow-scroll">
                                             { projectDetail.tools.map((tool, idx) => {
                                                 return (
-                                                    <div className="ml-3">
+                                                    <div key={idx} className="ml-3">
                                                         <StickerBox key={`role-${idx + 1}`}>
                                                             {tool}
                                                         </StickerBox>
@@ -300,7 +290,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
         <section>
             <div className="flex justify-center">
                 <div className="w-full md:w-5/6 lg:w-3/4">
-                    <GameWrapper folderName={projectDetail.folderName} />
+                    {projectDetail.hasDemo !== false && <GameWrapper key={projectDetail.folderName} folderName={projectDetail.folderName} />}
                 </div>
             </div>
         </section>
@@ -333,7 +323,7 @@ class ProjectDetailComponent extends Component<ProjectDetailProps, ProjectDetail
                                     {resource.title}
                                 </small>
                                 <div>
-                                    <a href={resource.url} target="_blank" className="generic-link"><small>{resource.url}</small></a>
+                                    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="generic-link"><small>{resource.url}</small></a>
                                 </div>
                             </div>
                         )

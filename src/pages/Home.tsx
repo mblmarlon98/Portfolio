@@ -1,7 +1,6 @@
 import React, {Component} from 'react';
 import './Home.scss';
 import { Link } from 'react-router-dom';
-import Tooltip from '../components/Tooltip/Tooltip';
 import { projectsOverviewData } from '../data/projectsOverview';
 import FactsSection from '../components/Sections/FactsSection/FactsSection';
 import ProjectCard from '../components/Cards/ProjectCard';
@@ -11,22 +10,22 @@ class Home extends Component {
         i: 0,
         txt: "Hello World! I'm Marlon, nice to meet you :)",
         speed: 40,
-        typingText: "",
+        typingText: "Hello World! I'm Marlon, nice to meet you :)",
         distanceScrolled: 0,
         changeColor: true,
         scrollPosition: 0,
-        recentFilter: "Website" as "Game" | "Website",
+        recentFilter: "Game" as "Game" | "Website",
         pillsHinted: false,
     };
 
     bannerAutoScrollDone = false;
 
     componentDidMount() {
-        this.typeWriter();
+        this.updateScroll();
         const scrollContainer = document.getElementById('scroll_snap_container');
         if (scrollContainer) {
-            scrollContainer.addEventListener('scroll', this.updateScroll);
-            scrollContainer.addEventListener('scroll', this.handleBannerAutoScroll, { passive: true });
+            scrollContainer.addEventListener('scroll', this.updateScroll, { passive: true });
+
         }
     }
 
@@ -34,32 +33,9 @@ class Home extends Component {
         const scrollContainer = document.getElementById('scroll_snap_container');
         if (scrollContainer) {
             scrollContainer.removeEventListener('scroll', this.updateScroll);
-            scrollContainer.removeEventListener('scroll', this.handleBannerAutoScroll);
+
         }
     }
-
-    handleBannerAutoScroll = () => {
-        const container = document.getElementById('scroll_snap_container');
-        if (!container || this.bannerAutoScrollDone) return;
-        if (container.scrollTop <= 0 || container.scrollTop >= window.innerHeight * 0.5) return;
-        this.bannerAutoScrollDone = true;
-        const target = container.querySelector('.featured-projects') as HTMLElement | null;
-        if (target) {
-            const navHeight = document.getElementById('navbar')?.offsetHeight ?? 0;
-            container.scrollTo({ top: target.offsetTop - navHeight, behavior: 'smooth' });
-        }
-    };
-
-    typeWriter = () => {
-        const {i, txt, speed, typingText} = this.state;
-        if (i < txt.length) {
-            this.setState({
-                typingText: typingText + txt.charAt(i),
-                i: i + 1
-            });
-            setTimeout(this.typeWriter, speed);
-        }
-    };
 
     isPartiallyInViewport = (el : any, percentVisible : any) => {
         const rect = el.getBoundingClientRect();
@@ -109,39 +85,7 @@ class Home extends Component {
             }
         }
 
-        const sections = document.querySelectorAll('section');
-        sections.forEach((section) => {
-            const animatedDivs = section.querySelectorAll('div.animate__animated');
-            const animatedCards = section.querySelectorAll('.project-card.animate__animated');
 
-            if (this.isPartiallyInViewport(section, 40)) {
-                animatedDivs.forEach(animatedDiv => {
-                  if (animatedDiv.classList.contains("animate__fadeOutDown")) {
-                    animatedDiv.classList.remove("animate__fadeOutDown");
-                    animatedDiv.classList.add("animate__fadeInUp");
-                  } else if (animatedDiv.classList.contains("animate__fadeOutDownBig")) {
-                    animatedDiv.classList.remove("animate__fadeOutDownBig");
-                    animatedDiv.classList.add("animate__fadeInUpBig");
-                  } else if (animatedDiv.classList.contains("animate__fadeOutUp")) {
-                    animatedDiv.classList.remove("animate__fadeOutUp");
-                    animatedDiv.classList.add("animate__fadeInDown");
-                  } else if (animatedDiv.classList.contains("animate__fadeOutLeft")) {
-                    animatedDiv.classList.remove("animate__fadeOutLeft");
-                    animatedDiv.classList.add("animate__fadeInLeft");
-                  }
-                })
-
-                animatedCards.forEach(card => {
-                  if (card.classList.contains("project-card--hidden")) {
-                    card.classList.remove("project-card--hidden");
-                    card.classList.add("animate__fadeInUp");
-                  } else if (card.classList.contains("animate__fadeOutDown")) {
-                    card.classList.remove("animate__fadeOutDown");
-                    card.classList.add("animate__fadeInUp");
-                  }
-                })
-            }
-        });
     };
 
     render() {
@@ -154,13 +98,13 @@ class Home extends Component {
                             <div className="animate__animated">
                                 <b id="typing">{this.state.typingText}</b>
                             </div>
-                            <div className="animate__animated animate__fadeInLeftBig animate__delay-3s">
+                            <div className="animate__animated animate__fadeInLeft">
                                 <h1>Front-End Software & Game Developer</h1>
                             </div>
-                            <div className="animate__animated animate__fadeInLeftBig animate__delay-4s">
+                            <div className="animate__animated animate__fadeInLeft">
                                 <p>Transforming ideas into interactive experiences through code and creativity</p>
                             </div>
-                            <div className="animate__animated animate__fadeInLeftBig animate__delay-5s mt-6 flex gap-4">
+                            <div className="animate__animated animate__fadeInLeft mt-6 flex gap-4">
                                 <Link
                                     to="my-portfolio"
                                     className="btn btn-black font-medium">View Portfolio</Link>
@@ -178,16 +122,17 @@ class Home extends Component {
                 <section className="featured-projects">
                     <div className="bg-gradient"/>
                     <div className="container mx-auto h-full w-full flex flex-col justify-evenly items-center">
-                        <div className='animate__animated animate__fadeOutDown'>
+                        <div className='animate__animated animate__fadeInUp'>
                             <h2 className="font-bold text-center">Recent Projects</h2>
                             <p className="text-center text-gray-600 lg:mt-4 hidden md:block">Explore some of my most recent projects.</p>
                         </div>
+<Link to="/my-portfolio/game/projects/stewart" className="stewart-feature"><h2>STEWART</h2><p>A goofy first-person cabin-service simulator. My solo UOW Malaysia Final Year Project.</p><span>Explore the project</span></Link>
                         <div className="flex justify-center w-full mt-6 lg:mt-8">
-                            <div className={`filter-pills ${this.state.pillsHinted ? "is-hinting" : ""}`} role="tablist" aria-label="Recent projects filter">
+                            <div className={`filter-pills ${this.state.pillsHinted ? "is-hinting" : ""}`} role="group" aria-label="Recent projects filter">
                                 <button
                                     type="button"
-                                    role="tab"
-                                    aria-selected={this.state.recentFilter === "Game"}
+
+                                    aria-pressed={this.state.recentFilter === "Game"}
                                     className={`filter-pill ${this.state.recentFilter === "Game" ? "is-active" : ""}`}
                                     onClick={() => this.setRecentFilter("Game")}
                                 >
@@ -201,8 +146,8 @@ class Home extends Component {
                                 </button>
                                 <button
                                     type="button"
-                                    role="tab"
-                                    aria-selected={this.state.recentFilter === "Website"}
+
+                                    aria-pressed={this.state.recentFilter === "Website"}
                                     className={`filter-pill ${this.state.recentFilter === "Website" ? "is-active" : ""}`}
                                     onClick={() => this.setRecentFilter("Website")}
                                 >
@@ -218,14 +163,14 @@ class Home extends Component {
                         {this.state.recentFilter === "Website" && (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 lg:mt-8 w-full">
                                 <a href="https://kaboona.com/" target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02] hover:shadow-2xl">
-                                    <img src={`${process.env.PUBLIC_URL}/assets/images/images/kaboona-og.png`} alt="Kaboona FC" className="w-full h-auto" />
+                                    <img src={`${process.env.PUBLIC_URL}/assets/images/images/kaboona-og.webp`} alt="Kaboona FC" className="w-full h-auto" />
                                 </a>
                                 <a href="https://www.worldwideaudioguide.com/" target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02] hover:shadow-2xl">
                                     <img src={`${process.env.PUBLIC_URL}/assets/images/images/audioguide-og.jpg`} alt="World Wide AudioGuide" className="w-full h-auto" />
                                 </a>
                             </div>
                         )}
-                        <div className="recent-projects-grid grid grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-10 mt-8 lg:mt-14 w-full">
+                        <div className="recent-projects-grid grid grid-cols-1 sm:grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-10 mt-8 lg:mt-14 w-full">
                             {projectsOverviewData.projectList
                                 .filter((project) => project.type === this.state.recentFilter)
                                 .map((project, idx) => (
@@ -240,7 +185,7 @@ class Home extends Component {
                                     />
                                 ))}
                         </div>
-                        <div className='animate__animated animate__fadeOutDownBig text-center mt-16'>
+                        <div className='animate__animated animate__fadeInUp text-center mt-16'>
                             <Link to={this.state.recentFilter === "Game" ? "/my-portfolio/game" : "/my-portfolio/web"} className='btn btn-white'>
                                 View All {this.state.recentFilter === "Game" ? "Games" : "Websites"}
                             </Link>
@@ -267,10 +212,10 @@ class Home extends Component {
 
                 <section className="contact-section">
                     <div
-                        className="animate__animated animate__fadeOutDown flex flex-col justify-center items-center w-full">
+                        className="animate__animated animate__fadeInUp flex flex-col justify-center items-center w-full">
                         <div className="w-full md:w-3/4 lg:w-2/3 text-center contact-card">
                             <span className="contact-eyebrow">Let's collaborate</span>
-                            <h1 className="contact-title">Get in touch!</h1>
+                            <h2 className="contact-title">Get in touch!</h2>
                             <p className="contact-subtitle">
                                 Have a project in mind, a half-baked idea, or just a question? Drop me a line. I usually get back within a day.
                             </p>
@@ -291,7 +236,7 @@ class Home extends Component {
             </div>
         )
     }
-} 
+}
 
 
 export default Home;

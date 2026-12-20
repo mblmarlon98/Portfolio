@@ -1,0 +1,79 @@
+/* Shared accessibility and responsive corrections, preserving the existing visual system. */
+:focus-visible { outline: 3px solid #8b5cf6 !important; outline-offset: 4px; }
+#main-content:focus { outline: none; }
+.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 2000; padding: .8rem 1rem; background: white; color: black; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+#navbar { top: 0; background-color: #f7f7f7; }
+#navbar a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+#navbar .logo { min-width: 44px; }
+#navbar .hidden { display: none; }
+@media (min-width: 768px) { #navbar .md\:flex { display: flex; } #navbar .md\:hidden { display: none; } }
+.btn, button { min-height: 44px; }
+.home#scroll_snap_container { height: 100svh; max-height: 100svh; scrollbar-width: auto; }
+.home#scroll_snap_container::-webkit-scrollbar { display: block; width: 8px; }
+.home#scroll_snap_container section:first-of-type { min-height: 100svh; height: auto; }
+.home .contact-section { background: #0d0d0d; color: white; }
+.home .featured-projects .text-gray-600 { color: #bfbac9; }
+.home .recent-projects-grid .content-text p { color: #bfbac9; }
+.home .featured-projects .stewart-feature { width: 100%; max-width: 800px; }
+.home .contact-title { font-size: clamp(2.2rem, 6vw, 4rem) !important; }
+.game-portfolio .slider-indicator .dot { min-width: 24px; min-height: 24px; border: 1px solid currentColor; }
+.game-portfolio .control-prompt { min-width: 44px; min-height: 44px; }
+.game-projects .project-card .overlay { position: relative; transform: none; background: #161220; }
+.game-projects .project-card:focus-within { outline: 2px solid #a78bfa; }
+.portfolio .side:focus-visible { outline-offset: -6px; }
+.portfolio .controller { pointer-events: none; }
+.tooltip:focus-visible::after, .tooltip:focus-within::after { opacity: 1; z-index: 20; }
+.project-detail .project-header > div, .project-detail .project-header > div > div { flex-wrap: wrap; gap: .5rem; }
+.project-detail p, .project-detail small { overflow-wrap: anywhere; }
+.game-embed { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111; }
+.game-embed iframe { width: 100%; height: 100%; border: 0; }
+.game-embed:fullscreen { aspect-ratio: auto; height: 100%; }
+@media (max-width: 767px) {
+  .game-portfolio .inventory-grid { display: block; }
+  .game-portfolio .quest-slot-wrapper { margin-top: 1.5rem; }
+  .portfolio .friendly-indicator { width: calc(100% - 2rem); padding: 1rem; }
+}
+@media (max-width: 339px) {
+  h1 { font-size: 2rem !important; } h2 { font-size: 1.6rem !important; } h3 { font-size: 1.4rem !important; }
+  p, b, a, span { font-size: 1rem !important; } small { font-size: .8rem !important; }
+  #navbar { padding-inline: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .animate__animated, .project-card--hidden { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+}
+
+/* The original switcher sat over the main links on phones. */
+@media (max-width: 767px) {
+  #navbar .portfolio-switcher { top: 100%; margin-top: 4px; background: #131313; }
+  .game-portfolio, .game-projects, .project-detail-wrapper { padding-top: 8rem; }
+  .game-projects { padding-top: 8rem !important; }
+  .project-detail { padding-top: 0 !important; }
+  .web-portfolio#scroll_snap_container section { padding-top: 8rem; }
+}
+.game-portfolio, .game-projects, .project-detail-wrapper { isolation: isolate; }
+footer a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+footer .w-1\/3 { min-width: 180px; }
+.home#scroll_snap_container section:first-of-type p { color: #242424; }
+.home#scroll_snap_container.bg-dark section:first-of-type p { color: #ededed; }
+.web-portfolio#scroll_snap_container { scroll-snap-type: none; height: 100svh; max-height: 100svh; scrollbar-width: auto; }
+.web-portfolio#scroll_snap_container section { height: auto; min-height: 100svh; padding-bottom: 4rem; overflow: visible; }
+.partial-book-slider .page:nth-child(1) .content-wrap { background-color: #34781a; }
+.partial-book-slider .page:nth-child(3) .content-wrap, .partial-book-slider .page:nth-child(6) .content-wrap { background-color: #b62431; }
+.partial-book-slider .content-wrap a { color: white !important; text-decoration: underline; }
+.partial-book-slider .slider-controls button { min-width: 44px; }
+@media (max-width: 640px) {
+  .partial-book-slider .page { display: none !important; min-height: 0; }
+  .partial-book-slider .page.flipped.active:not(.active-mute) { display: block !important; }
+  .partial-book-slider .page.flipped .content-wrap { position: relative; }
+  .partial-book-slider .partial-book, .partial-book-slider { min-height: 0; height: auto; }
+  .partial-book-slider .page .content-wrap { padding: 1.5rem; }
+}
+
+body:has(.game-portfolio), body:has(.game-projects), body:has(.project-detail-wrapper) { background-color: #0a001a; }
+.game-portfolio, .game-projects, .project-detail-wrapper { background-color: #0a001a; }
+.game-portfolio .stewart-feature, .game-projects .stewart-feature { color: #f7f7f7; }
+
+body:has(.game-projects) footer { color: #f7f7f7; }
+body:has(.game-projects) footer img { filter: invert(1); }

@@ -83,15 +83,15 @@ class FactsSection extends Component<FactsSectionProps, FactsSectionState> {
         <section className="flex flex-col items-center justify-center facts-section">
             
             {props.title && props.description && (
-                <div className='flex flex-row justify-center xl:pb-6 animate__animated animate__fadeOutDown'>
+                <div className='flex flex-row justify-center xl:pb-6 animate__animated animate__fadeInUp'>
                     <div data-aos="fade-up" data-aos-once="true" className='text-center'>
-                        <h3>{props.title}</h3>
+                        <h2>{props.title}</h2>
                         <p className='hidden text-center text-gray-600 md:block xl:mt-4'>{props.description}</p>
                     </div>
                 </div>
             )}
 
-            <div className='md:h-[80vh] xl:h-[60vh] flex flex-col items-center justify-between w-full lg:w-1/2 animate__animated animate__fadeOutDown'>
+            <div className='md:h-[80vh] xl:h-[60vh] flex flex-col items-center justify-between w-full lg:w-1/2 animate__animated animate__fadeInUp'>
                 {/* Box row 1 */}
                 <div data-aos="fade-up" data-aos-once='true' className="w-full hidden md:flex justify-center items-center z-[3] relative">
                     {boxesRow1.map((box, index) => renderBox(box, index))}
@@ -102,7 +102,7 @@ class FactsSection extends Component<FactsSectionProps, FactsSectionState> {
                     {boxesRow2[0] && renderBox(boxesRow2[0], 0)}
                     <div className="image-container relative">
                     <div data-aos="fade-up" data-aos-once='true' className="h-[100px] w-[100px] xl:h-[200px] xl:w-[200px] relative z-[3] preview-img">
-                        <img src={`${process.env.PUBLIC_URL}/assets/images/images/profile-thumbnail.jpg`} alt="" />
+                        <img src={`${process.env.PUBLIC_URL}/assets/images/images/profile-thumbnail.webp`} alt="" />
                     </div>
                     <svg className="line hidden md:block absolute top-0 left-0 w-full h-full pointer-events-none">
                         {linePositions.map((linePosition, index) => (
@@ -140,7 +140,7 @@ class FactsSection extends Component<FactsSectionProps, FactsSectionState> {
                     );
                 })}
             </div>
-            <div className='animate__animated animate__fadeOutDownBig mt-6'>
+            <div className='animate__animated animate__fadeInUp mt-6'>
                 <Link to="/about-me" className='btn btn-white mt-6'> Learn More</Link>
             </div>
             {/* ** END ** */}

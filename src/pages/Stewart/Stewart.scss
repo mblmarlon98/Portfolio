@@ -1,0 +1,14 @@
+.stewart-case { background: #0d0d0d; color: #f7f7f7; min-height: 100svh; padding: 8rem max(1.25rem, calc((100vw - 1120px) / 2)) 5rem;
+  .stewart-intro { max-width: 760px; padding: 1.5rem 0 3rem; }
+  .stewart-context { margin-top: 2rem; color: #c9c4d2; }
+  h1 { font-size: clamp(4rem, 12vw, 8rem) !important; line-height: 1.1; letter-spacing: -.03em; }
+  .stewart-deck { font-size: clamp(1.5rem, 4vw, 2.2rem) !important; line-height: 1.4; margin: 1rem 0; }
+  p { line-height: 1.75; max-width: 65ch; }
+  .stewart-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+  section { border-top: 1px solid #525252; padding-top: 1.5rem; }
+  .stewart-studio { grid-column: 1 / -1; }
+  .btn { display: inline-flex; margin-top: 1.5rem; }
+  @media (max-width: 700px) { padding-top: 7rem; .stewart-body { grid-template-columns: 1fr; gap: 2rem; } }
+}
+.stewart-feature { display: block; padding: 1.5rem; margin: 1.5rem 0; border: 1px solid #82778f; color: inherit; border-radius: .5rem; }
+.stewart-feature h2 { margin: 0; }

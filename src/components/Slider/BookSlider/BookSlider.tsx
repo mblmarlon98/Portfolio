@@ -47,7 +47,7 @@ class BookSlider extends Component<{}, BookSliderState> {
             websiteUrl: "https://www.lorberg.com/en/",
             name: "lorberg.com"
         },
-        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/partyPass.jpg`},
+        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/partyPass.webp`},
     
     },
     {
@@ -68,7 +68,7 @@ class BookSlider extends Component<{}, BookSliderState> {
             websiteUrl: "https://www.minabot.ai/",
             name: "minabot.ai"
         },
-        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/Lorberg.png`},
+        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/Lorberg.webp`},
     },
     {
         slideContent: [
@@ -85,7 +85,7 @@ class BookSlider extends Component<{}, BookSliderState> {
             websiteUrl: "https://www.coopz.io/en/",
             name: "coopz.io"
         },
-        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/Mina-screens.png`},
+        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/Mina-screens.webp`},
     },
     {
         slideContent: [
@@ -105,7 +105,7 @@ class BookSlider extends Component<{}, BookSliderState> {
             websiteUrl: "https://abelfarkass.com/",
             name: "abelfarkass.com"
         },
-        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/coopz-screens.png`},
+        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/coopz-screens.webp`},
     },
     {
         slideContent: [
@@ -124,7 +124,7 @@ class BookSlider extends Component<{}, BookSliderState> {
             websiteUrl: "https://www.franke.com/us/en/home.html",
             name: "franke.com"
         },
-        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/Abel-screen-2.png`},
+        backsideImg: { url: `${process.env.PUBLIC_URL}/assets/images/images/Abel-screen-2.webp`},
     },
     {
         slideContent: [
@@ -200,28 +200,28 @@ class BookSlider extends Component<{}, BookSliderState> {
   makeDescriptionLink(description: string): string {
     let linkedDescription = description;
   
-    const ventzkeMediaLink = '<a href="https://www.ventzke-media.de/en/" target="_blank" class="border-b hyperlink">Ventzke Media</a>';
+    const ventzkeMediaLink = '<a href="https://www.ventzke-media.de/en/" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">Ventzke Media</a>';
     linkedDescription = linkedDescription.replace('Ventzke Media', ventzkeMediaLink);
   
-    const coopzLink = '<a href="https://www.coopz.io/en/" target="_blank" class="border-b hyperlink">Coopz</a>';
+    const coopzLink = '<a href="https://www.coopz.io/en/" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">Coopz</a>';
     linkedDescription = linkedDescription.replace('Coopz', coopzLink);
   
-    const lorbergLink = '<a href="https://www.lorberg.com/en/" target="_blank" class="border-b hyperlink">Lorberg</a>';
+    const lorbergLink = '<a href="https://www.lorberg.com/en/" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">Lorberg</a>';
     linkedDescription = linkedDescription.replace('Lorberg', lorbergLink);
   
-    const minaLink = '<a href="https://www.minabot.ai/" target="_blank" class="border-b hyperlink">Mina</a>';
+    const minaLink = '<a href="https://www.minabot.ai/" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">Mina</a>';
     linkedDescription = linkedDescription.replace('Mina', minaLink);
   
-    const partyPassLink = '<a href="https://partypass.co/" target="_blank" class="border-b hyperlink">PartyPass</a>';
+    const partyPassLink = '<a href="https://partypass.co/" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">PartyPass</a>';
     linkedDescription = linkedDescription.replace('PartyPass', partyPassLink);
   
-    const abelFarkassLink = '<a href="https://www.abelfarkass.com" target="_blank" class="border-b hyperlink">Abel Farkass</a>';
+    const abelFarkassLink = '<a href="https://www.abelfarkass.com" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">Abel Farkass</a>';
     linkedDescription = linkedDescription.replace('Abel Farkass', abelFarkassLink);
   
-    const frankeGroupLink = '<a href="https://www.franke.com/us/en/home.html" target="_blank" class="border-b hyperlink">Franke Group</a>';
+    const frankeGroupLink = '<a href="https://www.franke.com/us/en/home.html" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">Franke Group</a>';
     linkedDescription = linkedDescription.replace('Franke Group ', frankeGroupLink + ' ');
   
-    const frankeGroupFoodServiceLink = '<a href="https://www.franke.com/us/en/foodservice-systems.html" target="_blank" class="border-b hyperlink">Franke Group\'s Foodservice System</a>';
+    const frankeGroupFoodServiceLink = '<a href="https://www.franke.com/us/en/foodservice-systems.html" target="_blank" rel="noopener noreferrer" class="border-b hyperlink">Franke Group\'s Foodservice System</a>';
     linkedDescription = linkedDescription.replace("Franke Group's Foodservice System", frankeGroupFoodServiceLink);
   
     return linkedDescription;
@@ -241,6 +241,8 @@ class BookSlider extends Component<{}, BookSliderState> {
                   <div
                     key={`slide-${index}`}
                     id={`slide-${index}`}
+                    {...(index !== (this.state.slideCount + slider.length - 1) % slider.length ? {inert: ""} : {})}
+                    aria-hidden={index !== (this.state.slideCount + slider.length - 1) % slider.length}
                     className={this.resolveClassNames(index)}
                   >
                     <div className="content-wrap">
@@ -270,7 +272,7 @@ class BookSlider extends Component<{}, BookSliderState> {
                             </div>
                           {slide.reference && (
                             <div className="w-full text-right">
-                                <a href={slide.reference.websiteUrl} target="_blank">{slide.reference.name}</a>
+                                <a href={slide.reference.websiteUrl} target="_blank" rel="noopener noreferrer">{slide.reference.name}</a>
                             </div>
                           )}
                         </div>
@@ -293,13 +295,13 @@ class BookSlider extends Component<{}, BookSliderState> {
             </div>
             <div className="col-12 text-center">
               <div className="text-center md:my-4 slider-controls">
-                <button onClick={() => this.handleClick("prev")}>
+                <button type="button" aria-label="Previous web project" onClick={() => this.handleClick("prev")}>
                   <img
                     src={`${process.env.PUBLIC_URL}/assets/images/images/arrow-left.png`}
                     alt="previous"
                   />
                 </button>
-                <button onClick={() => this.handleClick("next")}>
+                <button type="button" aria-label="Next web project" onClick={() => this.handleClick("next")}>
                   <img
                     src={`${process.env.PUBLIC_URL}/assets/images/images/arrow-right.png`}
                     alt="next"

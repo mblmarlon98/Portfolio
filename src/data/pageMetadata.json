@@ -1,0 +1,30 @@
+{
+  "/": {
+    "title": "Marlon Berdefy | Front-End & Game Developer",
+    "description": "Explore Marlon Berdefy’s web development, interactive experiences and game projects, including STEWART, a solo UOW Malaysia Final Year Project."
+  },
+  "/about-me": {
+    "title": "About Marlon Berdefy | Web & Game Developer",
+    "description": "Meet Marlon Berdefy, a front-end and game developer. Explore his experience, skills, languages and résumé."
+  },
+  "/my-portfolio": {
+    "title": "Portfolio | Marlon Berdefy",
+    "description": "Explore Marlon Berdefy’s website and game development portfolio."
+  },
+  "/my-portfolio/web": {
+    "title": "Web Development Portfolio | Marlon Berdefy",
+    "description": "Web projects and front-end development by Marlon Berdefy, including responsive interfaces and interactive animations."
+  },
+  "/my-portfolio/game": {
+    "title": "Game Development Portfolio | Marlon Berdefy",
+    "description": "Explore STEWART, Planet Civilisation, In Too Deep and other game projects by Marlon Berdefy."
+  },
+  "/my-portfolio/game/projects": {
+    "title": "Game Projects | Marlon Berdefy",
+    "description": "Browse Marlon Berdefy’s game projects, development roles, screenshots and selected browser demos."
+  },
+  "/my-portfolio/game/projects/stewart": {
+    "title": "STEWART | Solo Game Development FYP | Marlon Berdefy",
+    "description": "STEWART is a goofy first-person cabin-service simulator: Marlon Berdefy’s solo UOW Malaysia Bachelor of Game Development Final Year Project, with AI-assisted workflows."
+  }
+}

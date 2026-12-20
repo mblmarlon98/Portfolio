@@ -83,14 +83,14 @@ ScreenshotSectionState > {
                             ? "visible"
                             : ""}`}
                             aria-hidden="true"></div>
-                        <div className="image-list" role="list">
+                        <div className="image-list">
                             {screenshots.map((screenshot, index) => (
-                                <div key={index} className={`image-item ${activeIndex === index
+                                <button type="button" key={index} className={`image-item ${activeIndex === index
                                     ? "active"
-                                    : ""}`} onClick={() => this.handleImageClick(index)} role="listitem" aria-selected={activeIndex === index} tabIndex={0} // Makes items focusable
+                                    : ""}`} onClick={() => this.handleImageClick(index)} aria-pressed={activeIndex === index} tabIndex={0} // Makes items focusable
 >
-                                    <img src={screenshot.url} alt={screenshot.alt}/>
-                                </div>
+                                    <img src={screenshot.url} alt={screenshot.alt} loading="lazy" onLoad={this.checkScroll}/>
+                                </button>
                             ))}
                         </div>
                         <div
